@@ -8,10 +8,8 @@ export function createGhost(faceTex, dressTex) {
   const ghost = new THREE.Group();
   ghost.name = 'Kuntilanak';
 
-  const skinMat = new THREE.MeshStandardMaterial({
+  const skinMat = new THREE.MeshLambertMaterial({
     color: 0xc2ced2,
-    roughness: 0.93,
-    metalness: 0,
     emissive: 0x3a4a55,
     emissiveIntensity: 0.8,
   });
@@ -30,11 +28,9 @@ export function createGhost(faceTex, dressTex) {
     new THREE.Vector2(0.13, 1.55),
     new THREE.Vector2(0.07, 1.62),
   ];
-  const dressMat = new THREE.MeshStandardMaterial({
+  const dressMat = new THREE.MeshLambertMaterial({
     map: dressTex,
     color: 0xb4babe,
-    roughness: 0.96,
-    metalness: 0,
     side: THREE.DoubleSide,
     transparent: true,
     opacity: 0.94,
@@ -45,9 +41,8 @@ export function createGhost(faceTex, dressTex) {
   ghost.add(dress);
 
   /* ---------- robekan kain di ujung gaun ---------- */
-  const ragMat = new THREE.MeshStandardMaterial({
+  const ragMat = new THREE.MeshLambertMaterial({
     color: 0x666a6c,
-    roughness: 1,
     side: THREE.DoubleSide,
     transparent: true,
     opacity: 0.9,

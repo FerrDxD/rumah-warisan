@@ -8,6 +8,10 @@ const $ = (id) => document.getElementById(id);
 const canvas = $('game-canvas');
 // Mode ringan untuk perangkat lemah atau pengujian tanpa GPU: ?lite=1
 const LITE_MODE = new URLSearchParams(window.location.search).has('lite');
+// Bayangan dimatikan secara default: point-light shadow merender 6 sisi per lampu
+// per frame — biaya terbesar di GPU lemah (terukur: 5.9 -> 56 fps di Intel UHD 600).
+// Opt-in untuk perangkat kuat: ?shadows=1
+const SHADOWS = new URLSearchParams(window.location.search).has('shadows');
 
 let renderer = null;
 try {
@@ -39,7 +43,7 @@ function run(renderer) {
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   renderer.setSize(window.innerWidth, window.innerHeight);
-  renderer.shadowMap.enabled = !LITE_MODE;
+  renderer.shadowMap.enabled = SHADOWS;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;

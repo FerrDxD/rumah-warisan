@@ -95,26 +95,26 @@ export function buildWorld(scene, renderer) {
   const texNumber = T.createNumberTexture(maxAniso);
   const texNote = T.createTornNoteTexture(maxAniso);
 
-  const matFloor = new THREE.MeshStandardMaterial({ map: texFloor, color: 0xd6c2aa, roughness: 0.8, metalness: 0.03 });
-  const matWoodDark = new THREE.MeshStandardMaterial({ map: texWoodDark, color: 0xd8c4b0, roughness: 0.72 });
-  const matWoodMid = new THREE.MeshStandardMaterial({ map: texWoodMid, color: 0xead6c2, roughness: 0.68 });
-  const matWoodLight = new THREE.MeshStandardMaterial({ map: texWoodLight, color: 0xe4d2c0, roughness: 0.72 });
-  const matDoor = new THREE.MeshStandardMaterial({ map: texDoor, color: 0xe2d0be, roughness: 0.75 });
-  const matBrass = new THREE.MeshStandardMaterial({ color: 0x8a6a35, roughness: 0.42, metalness: 0.78 });
-  const matIron = new THREE.MeshStandardMaterial({ color: 0x2c2d2f, roughness: 0.58, metalness: 0.65 });
-  const matDark = new THREE.MeshStandardMaterial({ color: 0x141414, roughness: 0.75 });
-  const matBlack = new THREE.MeshStandardMaterial({ color: 0x070707, roughness: 0.9 });
-  const matSofa = new THREE.MeshStandardMaterial({ color: 0x4a2621, roughness: 1 });
-  const matSofaCushion = new THREE.MeshStandardMaterial({ color: 0x5a2e27, roughness: 1 });
-  const matLinen = new THREE.MeshStandardMaterial({ color: 0x8a8069, roughness: 1 });
-  const matPaper = new THREE.MeshStandardMaterial({ color: 0xd3c6a8, roughness: 0.95, side: THREE.DoubleSide });
-  const matDarkGlass = new THREE.MeshStandardMaterial({ color: 0x0a1118, roughness: 0.15, metalness: 0.2 });
-  const matWoven = new THREE.MeshStandardMaterial({ color: 0x8a6b3e, roughness: 0.95 });
-  const matBrassDark = new THREE.MeshStandardMaterial({ color: 0x4f3b1e, roughness: 0.55, metalness: 0.7 });
-  const matBeam = new THREE.MeshStandardMaterial({ map: texWoodDark, color: 0x40342c, roughness: 0.92 });
-  const matSteel = new THREE.MeshStandardMaterial({ color: 0x565b60, roughness: 0.5, metalness: 0.6 });
-  const matTile = new THREE.MeshStandardMaterial({ color: 0x8f9a98, roughness: 0.55 });
-  const matPorcelain = new THREE.MeshStandardMaterial({ color: 0xd9d6c8, roughness: 0.35 });
+  const matFloor = new THREE.MeshLambertMaterial({ map: texFloor, color: 0xd6c2aa });
+  const matWoodDark = new THREE.MeshLambertMaterial({ map: texWoodDark, color: 0xd8c4b0 });
+  const matWoodMid = new THREE.MeshLambertMaterial({ map: texWoodMid, color: 0xead6c2 });
+  const matWoodLight = new THREE.MeshLambertMaterial({ map: texWoodLight, color: 0xe4d2c0 });
+  const matDoor = new THREE.MeshLambertMaterial({ map: texDoor, color: 0xe2d0be });
+  const matBrass = new THREE.MeshLambertMaterial({ color: 0x8a6a35 });
+  const matIron = new THREE.MeshLambertMaterial({ color: 0x2c2d2f });
+  const matDark = new THREE.MeshLambertMaterial({ color: 0x141414 });
+  const matBlack = new THREE.MeshLambertMaterial({ color: 0x070707 });
+  const matSofa = new THREE.MeshLambertMaterial({ color: 0x4a2621 });
+  const matSofaCushion = new THREE.MeshLambertMaterial({ color: 0x5a2e27 });
+  const matLinen = new THREE.MeshLambertMaterial({ color: 0x8a8069 });
+  const matPaper = new THREE.MeshLambertMaterial({ color: 0xd3c6a8, side: THREE.DoubleSide });
+  const matDarkGlass = new THREE.MeshLambertMaterial({ color: 0x0a1118 });
+  const matWoven = new THREE.MeshLambertMaterial({ color: 0x8a6b3e });
+  const matBrassDark = new THREE.MeshLambertMaterial({ color: 0x4f3b1e });
+  const matBeam = new THREE.MeshLambertMaterial({ map: texWoodDark, color: 0x40342c });
+  const matSteel = new THREE.MeshLambertMaterial({ color: 0x565b60 });
+  const matTile = new THREE.MeshLambertMaterial({ color: 0x8f9a98 });
+  const matPorcelain = new THREE.MeshLambertMaterial({ color: 0xd9d6c8 });
 
   const wallMatCache = new Map();
   const wallMat = (w, h, tint = 0xc4bba2) => {
@@ -124,7 +124,7 @@ export function buildWorld(scene, renderer) {
       t.needsUpdate = true;
       t.wrapS = t.wrapT = THREE.RepeatWrapping;
       t.repeat.set(Math.max(0.35, w / 2.5), Math.max(0.35, h / 2.0));
-      wallMatCache.set(key, new THREE.MeshStandardMaterial({ map: t, color: tint, roughness: 0.97 }));
+      wallMatCache.set(key, new THREE.MeshLambertMaterial({ map: t, color: tint }));
     }
     return wallMatCache.get(key);
   };
@@ -177,7 +177,7 @@ export function buildWorld(scene, renderer) {
   world.add(groundFloor);
 
   // Tanah malam di luar rumah
-  const groundMat = new THREE.MeshStandardMaterial({ color: 0x0b0f0e, roughness: 1 });
+  const groundMat = new THREE.MeshLambertMaterial({ color: 0x0b0f0e });
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(42, 42), groundMat);
   ground.rotation.x = -Math.PI / 2;
   ground.position.set(0, -0.04, 1.5);
@@ -210,7 +210,7 @@ export function buildWorld(scene, renderer) {
   wallRun('x', 0.45, 1.55, 5.0, 0, { openings: [{ from: 3.0, to: 4.15 }] });
 
   // Pelat lantai atas, dengan lubang tangga x 0.25..1.30, z -2.55..0.50
-  const slabMat = new THREE.MeshStandardMaterial({ map: texFloor, color: 0xb9a894, roughness: 0.82 });
+  const slabMat = new THREE.MeshLambertMaterial({ map: texFloor, color: 0xb9a894 });
   const slab = (w, d, x, z) => {
     const m = box(world, w, 0.2, d, slabMat, x, FL - 0.1, z);
     m.receiveShadow = true;
@@ -257,7 +257,7 @@ export function buildWorld(scene, renderer) {
   const parentsDoorCollider = addCollider(1.45, 1.65, 0.98, 1.92, 1, { blocksSight: true });
 
   // Langit-lantai dasar dan langit-langit atas
-  const ceilingMat = new THREE.MeshStandardMaterial({ color: 0x1d1611, roughness: 1 });
+  const ceilingMat = new THREE.MeshLambertMaterial({ color: 0x1d1611 });
   const ceiling1 = new THREE.Mesh(new THREE.PlaneGeometry(10.3, 6.3), ceilingMat);
   ceiling1.rotation.x = Math.PI / 2;
   ceiling1.position.set(0, FL - 0.21, 0);
@@ -266,7 +266,7 @@ export function buildWorld(scene, renderer) {
   ceiling2.rotation.x = Math.PI / 2;
   ceiling2.position.set(0, FL + WALL_H, 0);
   world.add(ceiling2);
-  box(world, 10.8, 0.22, 6.8, new THREE.MeshStandardMaterial({ color: 0x211a14, roughness: 1 }), 0, FL + WALL_H + 0.13, 0, {
+  box(world, 10.8, 0.22, 6.8, new THREE.MeshLambertMaterial({ color: 0x211a14 }), 0, FL + WALL_H + 0.13, 0, {
     castShadow: false,
   });
 
@@ -333,11 +333,10 @@ export function buildWorld(scene, renderer) {
     world.add(g);
     cyl(g, 0.012, 0.012, 0.55, 6, matBlack, 0, -0.275, 0, { castShadow: false });
     cyl(g, 0.04, 0.055, 0.1, 10, matBrassDark, 0, -0.57, 0, { castShadow: false });
-    const mat = new THREE.MeshStandardMaterial({
+    const mat = new THREE.MeshLambertMaterial({
       color: 0xffe2b8,
       emissive: color,
       emissiveIntensity: 0,
-      roughness: 0.35,
     });
     sphere(g, 0.085, mat, 0, -0.66, 0, { scale: [1, 1.16, 1], castShadow: false });
     const light = new THREE.PointLight(color, 0, opts.range || 11, 1.8);
@@ -464,7 +463,7 @@ export function buildWorld(scene, renderer) {
   world.add(nightBackdrop);
 
   // lentera teras
-  const porchLanternMat = new THREE.MeshStandardMaterial({ color: 0x2a1008, emissive: 0xff5a26, emissiveIntensity: 0, roughness: 0.5 });
+  const porchLanternMat = new THREE.MeshLambertMaterial({ color: 0x2a1008, emissive: 0xff5a26, emissiveIntensity: 0 });
   const porchLantern = new THREE.Group();
   porchLantern.position.set(1.55, 2.4, 4.6);
   world.add(porchLantern);
@@ -532,7 +531,7 @@ export function buildWorld(scene, renderer) {
   box(tvUnit, 1.46, 0.075, 0.4, matWoodDark, 0, 0.075, 0);
   for (const sx of [-0.71, 0.71]) box(tvUnit, 0.06, 0.5, 0.4, matWoodDark, sx, 0.33, 0);
   box(tvUnit, 1.42, 0.5, 0.035, matWoodDark, 0, 0.33, -0.19);
-  const tvBodyMat = new THREE.MeshStandardMaterial({ color: 0x1a1917, roughness: 0.55, metalness: 0.15 });
+  const tvBodyMat = new THREE.MeshLambertMaterial({ color: 0x1a1917 });
   box(tvUnit, 0.72, 0.54, 0.44, tvBodyMat, 0, 0.9, 0);
   const tvCanvas = document.createElement('canvas');
   tvCanvas.width = 160;
@@ -566,13 +565,13 @@ export function buildWorld(scene, renderer) {
     box(sofa, 0.82, 0.16, 0.6, matSofaCushion, sx, 0.46, 0.05);
     box(sofa, 0.82, 0.44, 0.15, matSofaCushion, sx, 0.72, -0.19, { rot: [-0.12, 0, 0] });
   }
-  box(sofa, 0.34, 0.3, 0.12, new THREE.MeshStandardMaterial({ color: 0x7c5a2e, roughness: 1 }), -0.5, 0.66, -0.02, {
+  box(sofa, 0.34, 0.3, 0.12, new THREE.MeshLambertMaterial({ color: 0x7c5a2e }), -0.5, 0.66, -0.02, {
     rot: [0.1, 0.2, 0.22],
   });
   addCollider(1.78, 3.72, 2.2, 3.0, 0);
 
   // Koran lama tergeletak di lantai dekat sofa (lorong tengah dibiarkan lega).
-  const koran = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.4), new THREE.MeshStandardMaterial({ color: 0xbfb294, roughness: 1, side: THREE.DoubleSide }));
+  const koran = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.4), new THREE.MeshLambertMaterial({ color: 0xbfb294, side: THREE.DoubleSide }));
   koran.rotation.x = -Math.PI / 2;
   koran.rotation.z = 0.28;
   koran.position.set(3.55, 0.012, 1.55);
@@ -593,7 +592,7 @@ export function buildWorld(scene, renderer) {
   box(photoSwing, 0.98, 1.2, 0.055, matWoodDark, 0, py, 0.02);
   const photoPlane = new THREE.Mesh(
     new THREE.PlaneGeometry(0.86, 1.075),
-    new THREE.MeshStandardMaterial({ map: texPhoto, roughness: 0.6, metalness: 0.05, color: 0xe6d6c2 })
+    new THREE.MeshLambertMaterial({ map: texPhoto, color: 0xe6d6c2 })
   );
   photoPlane.position.set(0, py, 0.052);
   photoSwing.add(photoPlane);
@@ -651,7 +650,7 @@ export function buildWorld(scene, renderer) {
   cabinet.add(flashlightPickup);
   cyl(flashlightPickup, 0.035, 0.042, 0.22, 12, matIron, 0, 0, 0, { rot: [Math.PI / 2, 0, 0], castShadow: false });
   cyl(flashlightPickup, 0.058, 0.045, 0.07, 12, matDark, 0, 0, 0.145, { rot: [Math.PI / 2, 0, 0], castShadow: false });
-  const torchLensMat = new THREE.MeshStandardMaterial({ color: 0xfff2c8, emissive: 0xffd27a, emissiveIntensity: 1.6, roughness: 0.25 });
+  const torchLensMat = new THREE.MeshLambertMaterial({ color: 0xfff2c8, emissive: 0xffd27a, emissiveIntensity: 1.6 });
   cyl(flashlightPickup, 0.05, 0.05, 0.012, 14, torchLensMat, 0, 0, 0.184, { rot: [Math.PI / 2, 0, 0], castShadow: false });
   const flHit = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.26, 0.38), new THREE.MeshBasicMaterial({ visible: false }));
   flHit.position.set(0, 0.02, 0.07);
@@ -662,7 +661,7 @@ export function buildWorld(scene, renderer) {
   // Catatan robek di dalam lemari
   const noteMesh = new THREE.Mesh(
     new THREE.PlaneGeometry(0.3, 0.37),
-    new THREE.MeshStandardMaterial({ map: texNote, transparent: true, roughness: 0.95, side: THREE.DoubleSide, color: 0xe0d4bc })
+    new THREE.MeshLambertMaterial({ map: texNote, transparent: true, side: THREE.DoubleSide, color: 0xe0d4bc })
   );
   noteMesh.position.set(0.3, 1.56, 0.2);
   noteMesh.rotation.z = -0.07;
@@ -683,7 +682,7 @@ export function buildWorld(scene, renderer) {
   box(clockGroup, 0.4, 0.34, 0.03, matWoodMid, 0, 1.72, 0.16);
   const clockFace = new THREE.Mesh(
     new THREE.PlaneGeometry(0.34, 0.34),
-    new THREE.MeshStandardMaterial({ map: texClock, transparent: true, roughness: 0.8, emissive: 0x2a2218, emissiveIntensity: 0.35 })
+    new THREE.MeshLambertMaterial({ map: texClock, transparent: true, emissive: 0x2a2218, emissiveIntensity: 0.35 })
   );
   clockFace.position.set(0, 1.72, 0.18);
   clockGroup.add(clockFace);
@@ -768,7 +767,7 @@ export function buildWorld(scene, renderer) {
     box(dining, 0.08, 0.78, 0.08, matWoodDark, lx, 0.39, lz);
   }
   // taplak menjuntai sampai hampir menyentuh lantai
-  const clothMat = new THREE.MeshStandardMaterial({ color: 0x5b2620, roughness: 1, side: THREE.DoubleSide });
+  const clothMat = new THREE.MeshLambertMaterial({ color: 0x5b2620, side: THREE.DoubleSide });
   box(dining, 0.98, 0.02, 1.2, clothMat, 0, 0.836, 0, { castShadow: false });
   box(dining, 0.98, 0.68, 0.02, clothMat, 0, 0.49, 0.6, { castShadow: false });
   box(dining, 0.98, 0.68, 0.02, clothMat, 0, 0.49, -0.6, { castShadow: false });
@@ -864,7 +863,7 @@ export function buildWorld(scene, renderer) {
   world.add(fuseBox);
   box(fuseBox, 0.56, 0.72, 0.16, matSteel, 0, 0, 0);
   box(fuseBox, 0.48, 0.64, 0.03, matDark, 0, 0, 0.09);
-  const fuseSlotMat = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.6, metalness: 0.4 });
+  const fuseSlotMat = new THREE.MeshLambertMaterial({ color: 0x1a1a1a });
   for (const sx of [-0.12, 0.02]) box(fuseBox, 0.09, 0.2, 0.04, fuseSlotMat, sx, 0.14, 0.115);
   const fuseLever = new THREE.Group();
   fuseLever.position.set(0.14, -0.12, 0.11);
@@ -909,7 +908,7 @@ export function buildWorld(scene, renderer) {
   box(world, 0.58, 0.74, 0.035, matWoodDark, 1.29, 1.9, 0.78, { rot: [0, Math.PI / 2, 0] });
   const maskPlane = new THREE.Mesh(
     new THREE.PlaneGeometry(0.46, 0.6),
-    new THREE.MeshStandardMaterial({ map: texMask, transparent: true, roughness: 0.7, color: 0xe6d6c6, emissive: 0x2a1408, emissiveIntensity: 0.25 })
+    new THREE.MeshLambertMaterial({ map: texMask, transparent: true, color: 0xe6d6c6, emissive: 0x2a1408, emissiveIntensity: 0.25 })
   );
   maskPlane.position.set(1.275, 1.9, 0.78);
   maskPlane.rotation.y = -Math.PI / 2;
@@ -926,7 +925,7 @@ export function buildWorld(scene, renderer) {
     world.add(g);
     box(g, 1.16, 0.26, 2.04, matWoodDark, 0, 0.18, 0);
     box(g, 1.08, 0.2, 1.96, matLinen, 0, 0.39, 0);
-    box(g, 1.1, 0.08, 1.5, new THREE.MeshStandardMaterial({ color: blanketColor, roughness: 1 }), 0, 0.52, 0.22);
+    box(g, 1.1, 0.08, 1.5, new THREE.MeshLambertMaterial({ color: blanketColor }), 0, 0.52, 0.22);
     box(g, 0.8, 0.13, 0.4, matPaper, 0, 0.55, -0.72, { rot: [-0.08, 0, 0] });
     box(g, 1.16, 0.62, 0.08, matWoodDark, 0, 0.5, -1.0);
     return g;
@@ -1014,7 +1013,7 @@ export function buildWorld(scene, renderer) {
   const diary = new THREE.Group();
   diary.position.set(-2.75, Y1 + 0.82, 2.68);
   world.add(diary);
-  box(diary, 0.26, 0.055, 0.34, new THREE.MeshStandardMaterial({ color: 0x6e2c2c, roughness: 0.85 }), 0, 0.02, 0, { rot: [0, 0.2, 0] });
+  box(diary, 0.26, 0.055, 0.34, new THREE.MeshLambertMaterial({ color: 0x6e2c2c }), 0, 0.02, 0, { rot: [0, 0.2, 0] });
   box(diary, 0.22, 0.04, 0.3, matPaper, 0.02, 0.035, 0.02, { rot: [0, 0.2, 0] });
   addHitbox(0.36, 0.26, 0.44, -2.75, Y1 + 0.9, 2.64, 'diary');
 
@@ -1024,7 +1023,7 @@ export function buildWorld(scene, renderer) {
   world.add(musicBox);
   box(musicBox, 0.38, 0.16, 0.28, matWoodDark, 0, 0.08, 0);
   box(musicBox, 0.34, 0.035, 0.25, matWoodMid, 0, 0.165, 0);
-  box(musicBox, 0.3, 0.025, 0.2, new THREE.MeshStandardMaterial({ color: 0x6d1e1a, roughness: 0.7 }), 0, 0.19, 0);
+  box(musicBox, 0.3, 0.025, 0.2, new THREE.MeshLambertMaterial({ color: 0x6d1e1a }), 0, 0.19, 0);
   const musicLid = new THREE.Group();
   musicLid.position.set(0, 0.17, -0.14);
   musicBox.add(musicLid);
@@ -1038,7 +1037,7 @@ export function buildWorld(scene, renderer) {
   addCollider(-5.03, -4.32, 0.02, 0.86, 1);
 
   // Karpet kecil
-  const rug = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.1), new THREE.MeshStandardMaterial({ map: texRug, roughness: 1, color: 0xb59d96 }));
+  const rug = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 1.1), new THREE.MeshLambertMaterial({ map: texRug, color: 0xb59d96 }));
   rug.rotation.x = -Math.PI / 2;
   rug.position.set(-2.45, Y1 + 0.008, 1.25);
   rug.receiveShadow = true;
@@ -1072,11 +1071,11 @@ export function buildWorld(scene, renderer) {
   box(calendarGroup, 0.76, 0.96, 0.025, matWoodDark, 0, 0, 0);
   const calendarPlane = new THREE.Mesh(
     new THREE.PlaneGeometry(0.7, 0.88),
-    new THREE.MeshStandardMaterial({ map: texCalendar, roughness: 0.95, color: 0xe2d6bd, emissive: 0x2a2317, emissiveIntensity: 0.25 })
+    new THREE.MeshLambertMaterial({ map: texCalendar, color: 0xe2d6bd, emissive: 0x2a2317, emissiveIntensity: 0.25 })
   );
   calendarPlane.position.set(0, 0, 0.018);
   calendarGroup.add(calendarPlane);
-  sphere(calendarGroup, 0.024, new THREE.MeshStandardMaterial({ color: 0x8a1410, roughness: 0.5 }), 0, 0.45, 0.04, { castShadow: false, seg: 8 });
+  sphere(calendarGroup, 0.024, new THREE.MeshLambertMaterial({ color: 0x8a1410 }), 0, 0.45, 0.04, { castShadow: false, seg: 8 });
   addHitbox(0.2, 1.0, 0.92, 1.7, Y1 + 1.68, 2.5, 'calendar');
 
   // Lemari persembunyian kamar orang tua (dinding utara)
@@ -1092,7 +1091,7 @@ export function buildWorld(scene, renderer) {
   tub.position.set(-4.2, Y1, -2.35);
   world.add(tub);
   box(tub, 1.25, 0.58, 0.72, matPorcelain, 0, 0.29, 0);
-  box(tub, 1.08, 0.04, 0.55, new THREE.MeshStandardMaterial({ color: 0x17262a, roughness: 0.2, metalness: 0.3 }), 0, 0.55, 0);
+  box(tub, 1.08, 0.04, 0.55, new THREE.MeshLambertMaterial({ color: 0x17262a }), 0, 0.55, 0);
   box(tub, 1.1, 0.45, 0.06, matPorcelain, 0, 0.8, -0.33);
   cyl(tub, 0.025, 0.025, 0.35, 8, matBrass, -0.5, 0.7, -0.33, { castShadow: false });
   addCollider(-4.85, -3.55, -2.74, -1.96, 1);
@@ -1106,7 +1105,7 @@ export function buildWorld(scene, renderer) {
   cyl(sink, 0.14, 0.11, 0.1, 14, matPorcelain, 0, 0.72, 0.02, { castShadow: false });
   cyl(sink, 0.02, 0.02, 0.22, 8, matBrass, 0, 0.96, -0.16, { castShadow: false });
   box(sink, 0.56, 0.78, 0.035, matWoodDark, 0, 1.58, -0.22);
-  const mirror = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.66), new THREE.MeshStandardMaterial({ color: 0x8fa4a8, roughness: 0.12, metalness: 0.85 }));
+  const mirror = new THREE.Mesh(new THREE.PlaneGeometry(0.46, 0.66), new THREE.MeshLambertMaterial({ color: 0x8fa4a8 }));
   mirror.position.set(0, 1.58, -0.198);
   sink.add(mirror);
   addCollider(-2.42, -1.78, -2.99, -2.48, 1);
@@ -1140,7 +1139,7 @@ export function buildWorld(scene, renderer) {
   }
   box(crib, 0.88, 0.04, 1.08, matLinen, 0, 0.33, 0);
   // kain putih tergantung
-  box(crib, 0.82, 0.5, 0.02, new THREE.MeshStandardMaterial({ color: 0xcfc7b6, roughness: 1, side: THREE.DoubleSide }), 0, 0.68, 0.54, { rot: [0.08, 0, 0], castShadow: false });
+  box(crib, 0.82, 0.5, 0.02, new THREE.MeshLambertMaterial({ color: 0xcfc7b6, side: THREE.DoubleSide }), 0, 0.68, 0.54, { rot: [0.08, 0, 0], castShadow: false });
   addCollider(3.45, 4.45, -1.86, -0.64, 1);
   addHitbox(0.94, 1.0, 1.2, 3.95, Y1 + 0.6, -1.25, 'crib');
   // Collider pintu kamar ini dibuat lebih sempit oleh peti, jadi jaga jalur masuk tetap lega.

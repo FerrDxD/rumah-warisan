@@ -41,7 +41,7 @@ Konsekuensi arsitektur: repo kecil, tidak ada pipeline aset, tetapi **beban runt
 ```
 warisan/
 ├─ index.html               # Seluruh layar UI: start, HUD, modal, jeda, menang
-├─ vite.confing.js          # Konfig Vite (nama file sengaja typo "confing" — jangan direname tanpa alasan)
+├─ vite.config.js           # Konfig Vite (port 3000, base './', target es2020)
 ├─ package.json             # Manifest + scripts
 ├─ package-lock.json        # Lockfile (WAJIB di-commit)
 ├─ .gitignore

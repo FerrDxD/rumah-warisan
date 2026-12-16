@@ -26,7 +26,7 @@ Smoke test cepat: `npm run dev`, buka `http://localhost:3000/?lite=1` (mode ring
 
 1. **Aset prosedural.** Jangan menambah file gambar/audio/model eksternal. Tekstur baru → `src/textures.js` (kanvas), suara baru → `src/audio.js` (Web Audio). Ini keputusan desain, bukan kelalaian.
 2. **`window.__rumah` tetap ada.** Debug API dipakai untuk pengujian otomatis; jangan dihapus saat refactor.
-3. **`vite.confing.js` — nama typo disengaja.** Jangan di-rename tanpa persetujuan.
+3. **Konfig Vite aktif.** `vite.config.js` dimuat Vite (sebelumnya typo `vite.confing.js` membuat konfig tidak pernah terbaca — port asli 5173). Perubahan konfig build (port, base, target) butuh persetujuan.
 4. **Optimisasi tidak boleh menurunkan fitur.** `?lite=1`, mode sentuh, pointer-lock + fallback, dan seluruh alur teka-teki harus tetap berfungsi sesudah setiap perubahan performa.
 5. **Performa diukur, tidak diklaim.** Alur kerja wajib: profil di DevTools → catat angka sebelum → satu perubahan → angka sesudah → smoke test. Target ada di `docs/PRD.md` NFR-1.
 6. **Copy UI tetap Bahasa Indonesia**, gaya komentar Indonesia.

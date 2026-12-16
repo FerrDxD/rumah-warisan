@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#050607" />
+    <meta
+      name="description"
+      content="Rumah Warisan - game escape room horor Indonesia 3D orang pertama di rumah tipe 60 dua lantai. Pecahkan teka-teki, sembunyi dari Kuntilanak, dan larilah keluar."
+    />
+    <title>Rumah Warisan — Escape Horror Indonesia</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23070808'/%3E%3Cpath d='M12 32L32 14l20 18v20H12z' fill='none' stroke='%23c6a15d' stroke-width='3'/%3E%3Crect x='27' y='36' width='10' height='16' fill='%23a51e17'/%3E%3Ccircle cx='23' cy='30' r='2.5' fill='%23d1352b'/%3E%3Ccircle cx='41' cy='30' r='2.5' fill='%23d1352b'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="game-canvas" aria-label="Rumah Warisan"></canvas>
+
+      <div id="fx-vignette"></div>
+      <div id="fx-grain"></div>
+      <div id="fx-flash"></div>
+      <div id="hide-overlay" class="hidden" aria-hidden="true">
+        <div class="hide-bars"></div>
+        <div class="hide-label">
+          <strong>BERSEMBUNYI</strong>
+          <span id="hide-hint">Tahan napas. Dia tidak bisa melihatmu.</span>
+        </div>
+      </div>
+
+      <!-- HUD -->
+      <div id="hud" class="hidden">
+        <div id="objective">
+          <span class="obj-label">TUJUAN</span>
+          <span id="objective-text">Cari cara keluar dari rumah ini.</span>
+        </div>
+
+        <div id="inventory"></div>
+
+        <div id="flashlight-state" class="hidden off">
+          <span class="dot"></span>
+          <span id="flashlight-text">SENTER MATI</span>
+          <span class="key-hint">F</span>
+        </div>
+
+        <div id="crosshair"></div>
+        <div id="prompt" class="hidden"><kbd>E</kbd><span id="prompt-text"></span></div>
+        <div id="subtitle" class="hidden"></div>
+        <div id="toasts"></div>
+        <div id="hud-hint">WASD bergerak &middot; E interaksi &middot; F senter &middot; Esc jeda</div>
+
+        <!-- Kontrol sentuh (ponsel & tablet) -->
+        <div id="touch-controls" class="touch-controls">
+          <button id="touch-pause" class="touch-pause" type="button" aria-label="Jeda">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+          </button>
+          <div id="touch-joystick" class="touch-joystick" role="application" aria-label="Joystick gerak">
+            <span class="touch-joy-caption">GERAK</span>
+            <div id="touch-knob" class="touch-knob"></div>
+          </div>
+          <div class="touch-actions">
+            <button id="touch-run" class="touch-run" type="button" aria-label="Lari">LARI</button>
+            <button id="touch-flash" class="touch-btn touch-flash" type="button" aria-label="Senter" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6l1 5H8z"/><path d="M8 8h8v3l-2 2v8h-4v-8l-2-2z"/></svg>
+              <span class="touch-btn-label">SENTER</span>
+            </button>
+            <button id="touch-use" class="touch-btn touch-use" type="button" aria-label="Interaksi">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V6.5a1.5 1.5 0 0 1 3 0V10m0-.5V5.5a1.5 1.5 0 0 1 3 0V10m0-.5V7a1.5 1.5 0 0 1 3 0v5.5c0 3.6-2.4 6.5-6 6.5h-.6c-2.2 0-3.7-.9-5-2.8L4 12.6a1.5 1.5 0 0 1 2.4-1.8L9 13.5"/></svg>
+              <span class="touch-btn-label">PAKAI</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Layar mulai -->
+      <section id="start-screen" class="overlay">
+        <div class="start-content">
+          <p class="eyebrow">ESCAPE HORROR &middot; INDONESIA &middot; TIPE 60 DUA LANTAI</p>
+          <h1 class="title">
+            <span class="title-top">RUMAH</span>
+            <span class="title-big">WARISAN<span class="title-dot">.</span></span>
+          </h1>
+          <p class="tagline">Kau pulang ke rumah yang seharusnya kau lupakan.</p>
+          <p class="story">
+            Tiga belas tahun lalu, keluargamu pergi dari rumah tipe 60 ini tanpa membawa satu pun foto.
+            Malam ini, kau kembali. Dua lantai, tujuh ruang, pintu terkunci dari dalam, dan listrik yang mati.
+            Di suatu tempat di antara lorong-lorongnya, dia menunggumu &mdash; dan dia suka bermain petak umpet.
+          </p>
+          <div class="start-actions">
+            <button id="start-btn" class="btn btn-primary" type="button">MASUK KE RUMAH</button>
+            <span class="audio-note">Gunakan headphone untuk pengalaman terbaik.</span>
+          </div>
+          <div class="controls-card only-desktop" aria-label="Kontrol permainan">
+            <div class="control"><span class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span><span>Bergerak</span></div>
+            <div class="control"><span class="keys"><kbd>Mouse</kbd></span><span>Melihat sekeliling</span></div>
+            <div class="control"><span class="keys"><kbd>E</kbd></span><span>Interaksi</span></div>
+            <div class="control"><span class="keys"><kbd>F</kbd></span><span>Menyalakan senter</span></div>
+            <div class="control"><span class="keys"><kbd>Shift</kbd></span><span>Lari (berisik!)</span></div>
+            <div class="control"><span class="keys"><kbd>Esc</kbd></span><span>Jeda</span></div>
+          </div>
+          <div class="controls-card only-touch" aria-label="Kontrol sentuh">
+            <div class="control"><span class="keys"><kbd>Joystick kiri</kbd></span><span>Bergerak</span></div>
+            <div class="control"><span class="keys"><kbd>Geser layar</kbd></span><span>Melihat sekeliling</span></div>
+            <div class="control"><span class="keys"><kbd>PAKAI</kbd></span><span>Interaksi &amp; bersembunyi</span></div>
+            <div class="control"><span class="keys"><kbd>SENTER</kbd></span><span>Menyalakan senter</span></div>
+            <div class="control"><span class="keys"><kbd>LARI</kbd></span><span>Tahan untuk lari (berisik!)</span></div>
+            <div class="control"><span class="keys"><kbd>Jeda</kbd></span><span>Menghentikan permainan</span></div>
+          </div>
+          <p class="warning" id="start-warning">Mengandung kejutan suara keras dan suasana menyeramkan. Gunakan keyboard dan mouse. Saat Kuntilanak mengejarmu, bersembunyilah di lemari atau kolong meja.</p>
+        </div>
+        <div class="start-footer">RUMAH NO. 13 &middot; JALAN KENANGA</div>
+      </section>
+
+      <!-- Jeda -->
+      <section id="pause-screen" class="overlay modal-overlay hidden" aria-label="Jeda">
+        <div class="pause-card">
+          <p class="eyebrow">JEDA</p>
+          <h2 id="pause-title">Rumah menunggumu.</h2>
+          <p id="pause-text">Klik Lanjutkan untuk kembali ke dalam rumah.</p>
+          <button id="resume-btn" class="btn btn-primary" type="button">LANJUTKAN</button>
+          <div class="pause-sub-actions">
+            <button id="mute-btn" class="btn btn-ghost" type="button">SUARA: NYALA</button>
+            <button id="restart-btn" class="btn btn-ghost" type="button">ULANGI DARI AWAL</button>
+          </div>
+          <div class="pause-controls" id="pause-controls">WASD bergerak &middot; Shift lari &middot; Mouse melihat &middot; E interaksi &middot; F senter</div>
+        </div>
+      </section>
+
+      <!-- Kunci angka -->
+      <section id="keypad-modal" class="modal-layer hidden" role="dialog" aria-modal="true" aria-labelledby="keypad-title">
+        <div class="modal-card keypad-card" id="keypad-card">
+          <button class="modal-close" type="button" data-close="keypad" aria-label="Tutup">&times;</button>
+          <p class="eyebrow">KUNCI ANGKA</p>
+          <h3 id="keypad-title">Pintu Depan</h3>
+          <p class="modal-desc" id="keypad-hint">Masukkan 4 angka.</p>
+          <div id="keypad-display" class="keypad-display" aria-live="polite">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <p id="keypad-msg" class="keypad-msg">&nbsp;</p>
+          <div class="keypad-grid">
+            <button class="key-btn" type="button" data-key="1">1</button>
+            <button class="key-btn" type="button" data-key="2">2</button>
+            <button class="key-btn" type="button" data-key="3">3</button>
+            <button class="key-btn" type="button" data-key="4">4</button>
+            <button class="key-btn" type="button" data-key="5">5</button>
+            <button class="key-btn" type="button" data-key="6">6</button>
+            <button class="key-btn" type="button" data-key="7">7</button>
+            <button class="key-btn" type="button" data-key="8">8</button>
+            <button class="key-btn" type="button" data-key="9">9</button>
+            <button class="key-btn key-alt" type="button" data-key="clear">HAPUS</button>
+            <button class="key-btn" type="button" data-key="0">0</button>
+            <button class="key-btn key-enter" type="button" data-key="enter">BUKA</button>
+          </div>
+          <p class="keypad-foot" id="keypad-foot">Ketik dengan keyboard atau klik angka.</p>
+        </div>
+      </section>
+
+      <!-- Kotak musik -->
+      <section id="musicbox-modal" class="modal-layer hidden" role="dialog" aria-modal="true" aria-labelledby="musicbox-title">
+        <div class="modal-card keypad-card musicbox-card" id="musicbox-card">
+          <button class="modal-close" type="button" data-close="musicbox" aria-label="Tutup">&times;</button>
+          <p class="eyebrow">KOTAK MUSIK</p>
+          <h3 id="musicbox-title">Nina Bobok Terakhir</h3>
+          <p class="modal-desc" id="musicbox-hint">Tekan empat nada pengantar tidur. Urutannya ada di buku harian Sari.</p>
+          <div id="musicbox-display" class="keypad-display musicbox-display" aria-live="polite">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <p id="musicbox-msg" class="keypad-msg">&nbsp;</p>
+          <div class="musicbox-grid">
+            <button class="key-btn note-btn" type="button" data-note="1"><small>DO</small>1</button>
+            <button class="key-btn note-btn" type="button" data-note="2"><small>RE</small>2</button>
+            <button class="key-btn note-btn" type="button" data-note="3"><small>MI</small>3</button>
+            <button class="key-btn note-btn" type="button" data-note="4"><small>FA</small>4</button>
+            <button class="key-btn note-btn" type="button" data-note="5"><small>SOL</small>5</button>
+            <button class="key-btn key-alt" type="button" data-note="clear">HAPUS</button>
+            <button class="key-btn key-enter" type="button" data-note="play">PUTAR</button>
+          </div>
+          <p class="keypad-foot">Klik nada atau ketuk untuk mendengarkan.</p>
+        </div>
+      </section>
+
+      <!-- Catatan / bacaan -->
+      <section id="read-modal" class="modal-layer hidden" role="dialog" aria-modal="true" aria-labelledby="read-title">
+        <div class="modal-card read-card">
+          <button class="modal-close" type="button" data-close="read" aria-label="Tutup">&times;</button>
+          <p class="eyebrow" id="read-kicker">CATATAN</p>
+          <h3 id="read-title">Catatan</h3>
+          <div id="read-body" class="read-body"></div>
+          <button id="read-close-btn" class="btn btn-primary btn-small" type="button">TUTUP</button>
+        </div>
+      </section>
+
+      <!-- Adegan puncak -->
+      <div id="cutscene-overlay" class="hidden" aria-hidden="true">
+        <div class="cutscene-inner">
+          <div id="cutscene-title">DIA DATANG</div>
+          <div id="cutscene-sub">JANGAN MENOLEH. LARI!</div>
+        </div>
+      </div>
+
+      <!-- Perintah lari -->
+      <section id="run-prompt" class="modal-layer hidden" role="dialog" aria-modal="true">
+        <div class="run-card">
+          <p class="eyebrow">PINTU TERBUKA</p>
+          <h2>Dia sudah di ambang pintu.</h2>
+          <p>Jangan menoleh ke belakang. Lari!</p>
+          <button id="run-btn" class="btn btn-danger" type="button">LARI KELUAR</button>
+        </div>
+      </section>
+
+      <!-- Menang -->
+      <section id="win-screen" class="overlay hidden" aria-label="Permainan selesai">
+        <div class="win-content">
+          <p class="eyebrow">KAU BERHASIL KELUAR</p>
+          <h1>MASIH HIDUP<span>.</span></h1>
+          <p class="win-story">
+            Hujan menyambutmu di teras. Rumah itu perlahan menghilang di belakang kabut.
+            Tapi coba jangan menoleh ke jendela...
+          </p>
+          <div class="win-stats">
+            <div><span>Waktu</span><strong id="win-time">00:00</strong></div>
+            <div><span>Kode salah</span><strong id="win-wrong">0</strong></div>
+            <div><span>Tertangkap hantu</span><strong id="win-caught">0</strong></div>
+            <div><span>Petunjuk ditemukan</span><strong id="win-items">0/7</strong></div>
+          </div>
+          <button id="win-restart" class="btn btn-primary" type="button">MAIN LAGI</button>
+          <p class="win-note">Terima kasih telah bermain <em>Rumah Warisan</em>.</p>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

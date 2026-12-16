@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Env (jaga-jaga kalau nanti dibutuhkan)
+.env
+.env.local
+
+# OS / editor
+.DS_Store
+Thumbs.db

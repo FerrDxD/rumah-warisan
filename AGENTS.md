@@ -35,6 +35,7 @@ Smoke test cepat: `npm run dev`, buka `http://localhost:3000/?lite=1` (mode ring
 
 ## Fakta arsitektur yang mudah terlewat
 
+- **Struktur modul**: `main.js` = bootstrap, state machine, interaksi, AI hantu, input, render loop, debug API. Modul terekstrak: `nav.js` (graf navigasi + LOS hantu), `hud.js` (feedback UI), `modals.js` (keypad/kotak musik/bacaan), `world.js` (pembangun rumah — masih satu file besar), `ghost.js`, `textures.js`, `audio.js`.
 - **Render loop** (`frame()` di `src/main.js`): input/update → `world.update()` → `updateLights()` → `renderer.render()`; `dt` di-clamp 0.05 s. Logika permainan terikat `game.elapsed` (timer `after(delay, fn)`), bukan waktu nyata.
 - **State machine**: `menu → paused → playing ⇄ modal/cutscene → won`. Pointer lock yang hilang otomatis menjeda game di desktop.
 - **AI Kuntilanak** tinggal di `main.js` (`updateHunt`, graf `navNodes`/`navGraph`); `ghost.js` hanya fabrik mesh.
